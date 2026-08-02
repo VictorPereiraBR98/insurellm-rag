@@ -1,0 +1,21 @@
+[project]
+name = "insurellm-rag"
+version = "0.1.0"
+description = "RAG + wiki-agent chatbot over the Insurellm knowledge base"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb",
+    "gradio",
+    "langchain-chroma",
+    "langchain-community",
+    "langchain-core",
+    "langchain-openai",
+    "langchain-text-splitters",
+    "litellm",
+    "openai",
+    "pandas",
+    "pydantic",
+    "python-dotenv",
+    "tenacity",
+    "tqdm",
+]
