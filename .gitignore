@@ -10,5 +10,8 @@ venv/
 vector_db/
 preprocessed_db/
 
+# per-run evaluation logs — regenerated every "Run Evaluation" click
+evaluation/logs/
+
 .gradio/
 wiki_implementation/graph_data.json

@@ -20,8 +20,10 @@ you maintain it.
 ## Layout
 
 ```
-index.md              catalog of every page, grouped by category
+index.md              catalog of every page, grouped by category (includes routing_notes.md)
 log.md                 append-only history of ingests/queries/lints
+routing_notes.md        category-level hints for which synthesis page answers which
+                        kind of question - see "Routing notes" below
 company/               Insurellm-the-company pages (about, culture, careers, overview)
 employees/             one page per employee (HR record)
 products/               one page per product (8 products: Bizllm, Carllm, Claimllm,
@@ -57,6 +59,29 @@ source: "relative/path/to/raw/source.md"   # omit for synthesis pages
   an inference (e.g. "roughly half the team is engineering"), say so as an
   inference, not a fact.
 
+## Routing notes
+
+`routing_notes.md` is a short, hand-maintained list of "for this *kind* of
+question, open this page first" rules, always inlined into `index.md` by
+`write_index()` (so it's read on every question by every backend, no extra
+retrieval step) - see it for the current rules.
+
+Measured evidence for why this file exists: the agent answered aggregate
+questions (revenue totals, salary/award lookups) correctly whenever it
+happened to open the right synthesis page, and poorly otherwise - the content
+was fine, the model just didn't reliably think to check there. A one-line
+per-entity index summary can't fix that for a "shape of X across everything"
+question; an explicit routing rule can.
+
+- Every rule must describe a *category* of question ("revenue/pricing
+  questions", "salary or award questions"), never a specific one ("who won
+  the IIOTY award"). A rule that only helps one known question is memorizing
+  a test, not routing - it belongs in the page itself, not here.
+- Add or update a rule whenever a new synthesis page is added (see the
+  Ingest workflow below) or an existing one's scope changes.
+- Keep rules generic enough to survive the wiki changing shape - if a rule
+  needs updating every time an unrelated page is added, it's too specific.
+
 ## Workflows
 
 **Ingest** (new or updated source dropped into `../knowledge-base/`):
@@ -65,7 +90,10 @@ source: "relative/path/to/raw/source.md"   # omit for synthesis pages
 3. Update any page that references it (e.g. a new customer contract → add
    them to the relevant product's customer list; a new employee → note them
    on any team/org synthesis page).
-4. Update `index.md`.
+4. Update `index.md`. If the new/updated page is a **synthesis page**, also
+   add or update its entry in `routing_notes.md` - this is the step most
+   likely to be forgotten, and a synthesis page nobody routes to is nearly
+   as useless as one that doesn't exist.
 5. Append an entry to `log.md`: `## [YYYY-MM-DD] ingest | <what>`.
 
 Do this one source at a time when working interactively with the user —
@@ -95,5 +123,7 @@ used once to bootstrap the wiki from a static, already-complete corpus.
 The initial bulk build (all pages, from all 76 raw sources in one pass) was
 done by `../wiki_implementation/build_wiki.py`. It's a one-shot bootstrap
 script for this static corpus — rerunning it overwrites pages wholesale, so
-don't use it for incremental updates. For anything after the initial build,
-follow the Ingest workflow above instead.
+don't use it for incremental updates (its `main()` now refuses to run
+without an explicit `--rebuild-from-scratch` flag, precisely to stop this
+from happening by accident). For anything after the initial build, follow
+the Ingest workflow above instead.

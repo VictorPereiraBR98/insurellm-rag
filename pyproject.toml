@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "RAG + wiki-agent chatbot over the Insurellm knowledge base"
 requires-python = ">=3.11"
 dependencies = [
+    "altair",
     "chromadb",
     "gradio",
     "langchain-chroma",

@@ -230,6 +230,14 @@ def load_existing_records() -> list[PageRecord]:
 
 def write_index(all_records: list[PageRecord]) -> None:
     lines = ["# Index", "", "Catalog of every page in this wiki, grouped by category.", ""]
+
+    routing_notes_path = WIKI / "routing_notes.md"
+    if routing_notes_path.exists():
+        lines.append("## Routing Notes")
+        lines.append("")
+        lines.append(routing_notes_path.read_text(encoding="utf-8").strip())
+        lines.append("")
+
     for category in ["company", "product", "customer", "employee", "synthesis"]:
         group = [r for r in all_records if r.category == category]
         if not group:
@@ -291,4 +299,17 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+
+    if "--rebuild-from-scratch" not in sys.argv:
+        print(
+            "Refusing to run: this DELETES and regenerates every page in wiki-vault/ from\n"
+            "knowledge-base/, discarding any hand-applied fixes or additions made since the\n"
+            "last bulk build (e.g. patch_company_hub.py, relink_synthesis.py, the extracted-\n"
+            "facts synthesis pages). Use the Ingest workflow in wiki-vault/CLAUDE.md for\n"
+            "incremental updates instead.\n\n"
+            "If you really do mean to rebuild the whole vault from scratch, re-run with:\n"
+            "  uv run python wiki_implementation/build_wiki.py --rebuild-from-scratch"
+        )
+        sys.exit(1)
     main()

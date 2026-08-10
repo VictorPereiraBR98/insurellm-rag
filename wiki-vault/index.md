@@ -2,6 +2,32 @@
 
 Catalog of every page in this wiki, grouped by category.
 
+## Routing Notes
+
+Category-level hints for which page to open for a given *kind* of question. These
+are rules about question shapes, not answers to specific questions - a rule that
+only helps one known question belongs nowhere near this file. Inlined into
+index.md by write_index() every time it regenerates, so this file is the only
+thing that needs editing to keep routing current; see wiki-vault/CLAUDE.md for
+when to add an entry.
+
+- **Revenue, contract totals, pricing, or "how many contracts/customers"
+  questions** (e.g. total value for a product, longest/shortest contract,
+  which product has the most contracts): check [[Contract Metrics]] first - it
+  has the full pricing table and pre-computed totals/ties, not just one
+  customer's contract.
+- **Salary, compensation, or "who won/achieved X" questions** (an award, a
+  quantified achievement, a performance metric): check [[Compensation &
+  Recognition]] first - it lists every employee's salary and every recognized
+  achievement in one place, not just their individual HR page.
+- **"What's the shape of the product portfolio" questions** (comparing
+  products, capabilities across the lineup): check [[Product Portfolio
+  Overview]].
+- **"What's the shape of the customer base" questions** (industries, segments,
+  patterns across customers): check [[Customer Base Overview]].
+- **"What's the shape of the org" questions** (team composition, roles across
+  the company): check [[Org Overview]].
+
 ## Company (5)
 
 - [[Insurellm]] — Company hub page - the [[Insurellm]] link target used throughout the wiki.
@@ -91,8 +117,10 @@ Catalog of every page in this wiki, grouped by category.
 - [[Sarah Williams]] — Detailed HR profile of Sarah Williams, a UX Designer at Insurellm, covering career history, performance, and skills.
 - [[Tyler Brooks]] — A detailed overview of [[Tyler Brooks]]'s employment history, performance, and career development at [[Insurellm]].
 
-## Synthesis (3)
+## Synthesis (5)
 
+- [[Compensation & Recognition]] — Full table of every employee's title, location, salary, and latest performance rating, plus salary range/average across the company, and every named award or quantified achievement (e.g. a percentage or dollar-figure result) on record per employee.
+- [[Contract Metrics]] — Full pricing table for every customer contract (tier, monthly fee, term, total value, start date), plus total contract value by product, contract counts by product, and the longest/shortest/highest-value contracts.
 - [[Customer Base Overview]] — This category includes a diverse set of insurance clients deploying Insurellm's platforms, such as [[Advantage Medical Coverage]], [[Apex Reinsurance]], and [[Evergreen Life Insurance]], with offerings supporting healthcare, reinsurance, property, auto, and life insurance across various tiers and features.
 - [[Org Overview]] — This category includes a diverse set of employees at Insurellm, ranging from technical staff (engineers, data scientists, product designers), sales and marketing personnel, HR and administrative staff, to executive leadership, highlighting Insurellm's comprehensive talent structure.
 - [[Product Portfolio Overview]] — This category encompasses advanced insurance technology platforms developed by Insurellm, including enterprise solutions for commercial lines, auto, claims, health, home, life, marketplace, and reinsurance, each leveraging AI and data analytics.

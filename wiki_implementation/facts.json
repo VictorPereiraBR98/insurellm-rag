@@ -1,0 +1,830 @@
+{
+  "contracts": [
+    {
+      "tier": "Professional",
+      "monthly_fee": 15000.0,
+      "term_months": 18,
+      "total_contract_value": 270000.0,
+      "pricing_notes": "",
+      "start_date": "2025-04-18",
+      "signatory_insurellm": "Sarah Chen, VP of Sales",
+      "signatory_customer": "Dr. Michael Ramirez, Chief Medical Officer",
+      "customer": "Advantage Medical Coverage",
+      "product": "Healthllm",
+      "source": "knowledge-base/contracts/Contract with Advantage Medical Coverage for Healthllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 10000.0,
+      "term_months": 12,
+      "total_contract_value": 120000.0,
+      "pricing_notes": "Pricing is $10,000 per month; renewal pricing may be subject to adjustment with at least 60 days' notice.",
+      "start_date": null,
+      "signatory_insurellm": null,
+      "signatory_customer": "Apex Reinsurance",
+      "customer": "Apex Reinsurance",
+      "product": "Rellm",
+      "source": "knowledge-base/contracts/Contract with Apex Reinsurance for Rellm - AI-Powered Enterprise Reinsurance Solution.md"
+    },
+    {
+      "tier": "Professional",
+      "monthly_fee": 12000.0,
+      "term_months": 12,
+      "total_contract_value": 144000.0,
+      "pricing_notes": "Includes 35 user licenses; additional licenses at $180/month each; price protection with 8% annual cap for first two renewal periods; early termination fee of 50% of remaining value; renewal terms with 45-day non-renewal notice.",
+      "start_date": "2025-01-15",
+      "signatory_insurellm": "Michael Torres",
+      "signatory_customer": "Diana Marquez",
+      "customer": "Atlantic Risk Solutions",
+      "product": "Bizllm",
+      "source": "knowledge-base/contracts/Contract with Atlantic Risk Solutions for Bizllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 199.0,
+      "term_months": 12,
+      "total_contract_value": 2388.0,
+      "pricing_notes": "Performance-based pricing of $25 per lead generated; optional premium features at $9.99/month.",
+      "start_date": "[Start Date]",
+      "signatory_insurellm": null,
+      "signatory_customer": null,
+      "customer": "Belvedere Insurance",
+      "product": "Markellm",
+      "source": "knowledge-base/contracts/Contract with Belvedere Insurance for Markellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 199.0,
+      "term_months": 12,
+      "total_contract_value": 2388.0,
+      "pricing_notes": "",
+      "start_date": "2023-10-05",
+      "signatory_insurellm": null,
+      "signatory_customer": null,
+      "customer": "BrightWay Solutions",
+      "product": "Markellm",
+      "source": "knowledge-base/contracts/Contract with BrightWay Solutions for Markellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 199.0,
+      "term_months": 18,
+      "total_contract_value": 4281.0,
+      "pricing_notes": "Includes a basic listing fee of $199/month and optional premium analytics package at $99/month. Performance-based fees are $25 per qualified lead, projected at 80-120 leads per month, totaling approximately $2,199-$3,199 monthly. Fees may be adjusted annually with 60 days' notice.",
+      "start_date": "2025-03-01",
+      "signatory_insurellm": "Michael Torres, Chief Revenue Officer",
+      "signatory_customer": "Brian Foster, Agency Principal",
+      "customer": "ConnectInsure Agency",
+      "product": "Markellm",
+      "source": "knowledge-base/contracts/Contract with ConnectInsure Agency for Markellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 42000.0,
+      "term_months": 36,
+      "total_contract_value": 1512000.0,
+      "pricing_notes": "Paid $42,000 per month for the first 12 months, with pricing review and adjustment for years 2-3 based on usage metrics and expanded feature adoption.",
+      "start_date": "2025-04-12",
+      "signatory_insurellm": "Jennifer Rodriguez",
+      "signatory_customer": "Thomas Wellington",
+      "customer": "Continental Commercial Group",
+      "product": "Bizllm",
+      "source": "knowledge-base/contracts/Contract with Continental Commercial Group for Bizllm.md"
+    },
+    {
+      "tier": "Enterprise",
+      "monthly_fee": 18000.0,
+      "term_months": 36,
+      "total_contract_value": 702000.0,
+      "pricing_notes": "The pricing steps up over the term: $18,000 for months 1-12, $19,500 for months 13-24, and $21,000 for months 25-36.",
+      "start_date": "2025-03-20",
+      "signatory_insurellm": "Jennifer Rodriguez",
+      "signatory_customer": "Steven Brooks",
+      "customer": "DriveSmart Insurance",
+      "product": "Carllm",
+      "source": "knowledge-base/contracts/Contract with DriveSmart Insurance for Carllm.md"
+    },
+    {
+      "tier": "Starter Tier",
+      "monthly_fee": 3500.0,
+      "term_months": 12,
+      "total_contract_value": 42000.0,
+      "pricing_notes": "",
+      "start_date": "2025-01-20",
+      "signatory_insurellm": "Michael Torres",
+      "signatory_customer": "Catherine Wu",
+      "customer": "Evergreen Life Insurance",
+      "product": "Lifellm",
+      "source": "knowledge-base/contracts/Contract with Evergreen Life Insurance for Lifellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 10000.0,
+      "term_months": 36,
+      "total_contract_value": 360000.0,
+      "pricing_notes": "",
+      "start_date": "2024-01-01",
+      "signatory_insurellm": "John Smith",
+      "signatory_customer": "Sarah Johnson",
+      "customer": "EverGuard Insurance",
+      "product": "Rellm",
+      "source": "knowledge-base/contracts/Contract with EverGuard Insurance for Rellm - AI-Powered Enterprise Reinsurance Solution.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 9500.0,
+      "term_months": 18,
+      "total_contract_value": 171000.0,
+      "pricing_notes": "",
+      "start_date": "2025-05-10",
+      "signatory_insurellm": "Sarah Chen, VP of Sales",
+      "signatory_customer": "Rebecca Martinez, COO",
+      "customer": "FastTrack Insurance Services",
+      "product": "Claimllm",
+      "source": "knowledge-base/contracts/Contract with FastTrack Insurance Services for Claimllm.md"
+    },
+    {
+      "tier": "Professional",
+      "monthly_fee": 12000.0,
+      "term_months": 24,
+      "total_contract_value": 288000.0,
+      "pricing_notes": "",
+      "start_date": "2025-02-01",
+      "signatory_insurellm": "Michael Torres",
+      "signatory_customer": "Robert Chen",
+      "customer": "Fortress Business Underwriters",
+      "product": "Bizllm",
+      "source": "knowledge-base/contracts/Contract with Fortress Business Underwriters for Bizllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": null,
+      "term_months": 48,
+      "total_contract_value": 2412000.0,
+      "pricing_notes": "Custom Enterprise Tier pricing with stepped monthly fees as specified in the contract.",
+      "start_date": "2025-04-28",
+      "signatory_insurellm": "Jennifer Rodriguez, Chief Executive Officer, Insurellm, Inc.",
+      "signatory_customer": "Sir Charles Pemberton, Group Chief Executive Officer, GlobalRe Partners International, Ltd.",
+      "customer": "GlobalRe Partners",
+      "product": "Rellm",
+      "source": "knowledge-base/contracts/Contract with GlobalRe Partners for Rellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 199.0,
+      "term_months": 12,
+      "total_contract_value": 2388.0,
+      "pricing_notes": "Basic Listing Fee of $199 per month plus $25 per acquired customer lead; performance-based pricing is applicable.",
+      "start_date": "2023-11-15",
+      "signatory_insurellm": null,
+      "signatory_customer": null,
+      "customer": "GreenField Holdings",
+      "product": "Markellm",
+      "source": "knowledge-base/contracts/Contract with GreenField Holdings for Markellm.md"
+    },
+    {
+      "tier": "Standard",
+      "monthly_fee": 10000.0,
+      "term_months": 12,
+      "total_contract_value": 120000.0,
+      "pricing_notes": "",
+      "start_date": null,
+      "signatory_insurellm": null,
+      "signatory_customer": null,
+      "customer": "Greenstone Insurance",
+      "product": "Homellm",
+      "source": "knowledge-base/contracts/Contract with Greenstone Insurance for Homellm.md"
+    },
+    {
+      "tier": "Standard Tier",
+      "monthly_fee": 10000.0,
+      "term_months": 12,
+      "total_contract_value": 120000.0,
+      "pricing_notes": "",
+      "start_date": "2023-10-06",
+      "signatory_insurellm": "[Name], CEO, Insurellm, Inc.",
+      "signatory_customer": "[Name], COO, GreenValley Insurance, LLC",
+      "customer": "GreenValley Insurance",
+      "product": "Homellm",
+      "source": "knowledge-base/contracts/Contract with GreenValley Insurance for Homellm.md"
+    },
+    {
+      "tier": "Growth Tier",
+      "monthly_fee": 7500.0,
+      "term_months": 24,
+      "total_contract_value": 180000.0,
+      "pricing_notes": "Price increased capped at 7% annually for first two renewals. Extra user licenses at $120/month per user.",
+      "start_date": "2025-03-01",
+      "signatory_insurellm": "Michael Torres",
+      "signatory_customer": "Jonathan Park",
+      "customer": "Guardian Life Partners",
+      "product": "Lifellm",
+      "source": "knowledge-base/contracts/Contract with Guardian Life Partners for Lifellm.md"
+    },
+    {
+      "tier": "Professional",
+      "monthly_fee": 15000.0,
+      "term_months": 24,
+      "total_contract_value": 360000.0,
+      "pricing_notes": "",
+      "start_date": "2025-01-25",
+      "signatory_insurellm": "Sarah Chen",
+      "signatory_customer": "Dr. Karen Phillips",
+      "customer": "Harmony Health Plans",
+      "product": "Healthllm",
+      "source": "knowledge-base/contracts/Contract with Harmony Health Plans for Healthllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 7500.0,
+      "term_months": 18,
+      "total_contract_value": 135000.0,
+      "pricing_notes": "",
+      "start_date": "2025-02-12",
+      "signatory_insurellm": "Michael Torres, Chief Revenue Officer",
+      "signatory_customer": "Melissa Zhang, VP of Operations",
+      "customer": "Heritage Life Assurance",
+      "product": "Lifellm",
+      "source": "knowledge-base/contracts/Contract with Heritage Life Assurance for Lifellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": null,
+      "term_months": 36,
+      "total_contract_value": 1098000.0,
+      "pricing_notes": "Custom Enterprise Tier pricing with stepped rates: $28,000 for months 1-12, $30,500 for months 13-24, and $33,000 for months 25-36.",
+      "start_date": "2025-04-05",
+      "signatory_insurellm": "Jennifer Rodriguez",
+      "signatory_customer": "Richard Thompson",
+      "customer": "Metropolitan Life Group",
+      "product": "Lifellm",
+      "source": "knowledge-base/contracts/Contract with Metropolitan Life Group for Lifellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": null,
+      "term_months": 36,
+      "total_contract_value": 1368000.0,
+      "pricing_notes": "The pricing steps up over the term as follows: $35,000 for months 1-12, $38,000 for months 13-24, and $41,000 for months 25-36.",
+      "start_date": "2025-04-20",
+      "signatory_insurellm": "Jennifer Rodriguez",
+      "signatory_customer": "Amanda Richardson",
+      "customer": "National Claims Network",
+      "product": "Claimllm",
+      "source": "knowledge-base/contracts/Contract with National Claims Network for Claimllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 10000.0,
+      "term_months": 24,
+      "total_contract_value": 240000.0,
+      "pricing_notes": "Initial monthly fee of $10,000. The contract term is 24 months. No other pricing details provided.",
+      "start_date": "2024-01-01",
+      "signatory_insurellm": "Sarah Johnson",
+      "signatory_customer": "Tom Anderson",
+      "customer": "Pinnacle Insurance Co.",
+      "product": "Homellm",
+      "source": "knowledge-base/contracts/Contract with Pinnacle Insurance Co. for Homellm.md"
+    },
+    {
+      "tier": "Advanced Tier",
+      "monthly_fee": 9500.0,
+      "term_months": 24,
+      "total_contract_value": 228000.0,
+      "pricing_notes": "Renewal pricing subject to annual CPI adjustment, maximum 7% increase. Premier may move to Enterprise tier at renewal or annually with 45 days' notice and prorated adjustment.",
+      "start_date": "2025-02-15",
+      "signatory_insurellm": "Sarah Chen",
+      "signatory_customer": "David Kowalski",
+      "customer": "Premier Adjusters Inc.",
+      "product": "Claimllm",
+      "source": "knowledge-base/contracts/Contract with Premier Adjusters Inc. for Claimllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 4500.0,
+      "term_months": 12,
+      "total_contract_value": 54000.0,
+      "pricing_notes": "Monthly fee of $4,500 supports up to 5,000 claims annually; overage fees of $0.90 per claim apply if claims exceed 5,000 per year, billed quarterly. Pricing may be adjusted annually with 60 days' notice, capped at 10%.",
+      "start_date": "2025-03-01",
+      "signatory_insurellm": "Sarah Chen",
+      "signatory_customer": "Marcus Johnson",
+      "customer": "Rapid Claims Associates",
+      "product": "Claimllm",
+      "source": "knowledge-base/contracts/Contract with Rapid Claims Associates for Claimllm.md"
+    },
+    {
+      "tier": "Professional",
+      "monthly_fee": 2500.0,
+      "term_months": 12,
+      "total_contract_value": 30000.0,
+      "pricing_notes": "",
+      "start_date": "2025-01-01",
+      "signatory_insurellm": null,
+      "signatory_customer": "Roadway Insurance Inc.",
+      "customer": "Roadway Insurance Inc.",
+      "product": "Carllm",
+      "source": "knowledge-base/contracts/Contract with Roadway Insurance Inc. for Carllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": null,
+      "term_months": 36,
+      "total_contract_value": 864000.0,
+      "pricing_notes": "SafeHaven Property Insurance shall pay $22,000 per month for months 1-12, $24,000 per month for months 13-24, and $26,000 per month for months 25-36, totaling $864,000 over the contract term.",
+      "start_date": "2025-05-03",
+      "signatory_insurellm": "Jennifer Rodriguez",
+      "signatory_customer": "Laura Mitchell",
+      "customer": "SafeHaven Property Insurance",
+      "product": "Homellm",
+      "source": "knowledge-base/contracts/Contract with SafeHaven Property Insurance for Homellm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 10000.0,
+      "term_months": 12,
+      "total_contract_value": 120000.0,
+      "pricing_notes": "Initial monthly fee of $10,000; auto-renews for 12-month periods unless notice is given 30 days prior; pricing may be adjusted upon renewal based on inflation or additional services.",
+      "start_date": "2024-01-01",
+      "signatory_insurellm": null,
+      "signatory_customer": null,
+      "customer": "Stellar Insurance Co.",
+      "product": "Rellm",
+      "source": "knowledge-base/contracts/Contract with Stellar Insurance Co. for Rellm.md"
+    },
+    {
+      "tier": "Business Tier",
+      "monthly_fee": 6000.0,
+      "term_months": 18,
+      "total_contract_value": 108000.0,
+      "pricing_notes": "",
+      "start_date": "2025-03-15",
+      "signatory_insurellm": "Michael Torres",
+      "signatory_customer": "Patricia Lawson",
+      "customer": "Summit Commercial Insurance",
+      "product": "Bizllm",
+      "source": "knowledge-base/contracts/Contract with Summit Commercial Insurance for Bizllm.md"
+    },
+    {
+      "tier": "Professional",
+      "monthly_fee": 2500.0,
+      "term_months": 12,
+      "total_contract_value": 30000.0,
+      "pricing_notes": "",
+      "start_date": "2024-10-01",
+      "signatory_insurellm": "John Smith",
+      "signatory_customer": "Sarah Johnson",
+      "customer": "TechDrive Insurance",
+      "product": "Carllm",
+      "source": "knowledge-base/contracts/Contract with TechDrive Insurance for Carllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": 52000.0,
+      "term_months": 48,
+      "total_contract_value": 2784000.0,
+      "pricing_notes": "The pricing steps up over the term as follows: $52,000 for months 1-12, $56,000 for months 13-24, $60,000 for months 25-36, $64,000 for months 37-48.",
+      "start_date": "2025-05-15",
+      "signatory_insurellm": "Jennifer Rodriguez",
+      "signatory_customer": "James Patterson",
+      "customer": "United Healthcare Alliance",
+      "product": "Healthllm",
+      "source": "knowledge-base/contracts/Contract with United Healthcare Alliance for Healthllm.md"
+    },
+    {
+      "tier": null,
+      "monthly_fee": null,
+      "term_months": 12,
+      "total_contract_value": null,
+      "pricing_notes": "Subscription pricing may be subject to adjustment, with Insurellm providing a 60-day advance notice of any changes prior to renewal.",
+      "start_date": "2023-10-01",
+      "signatory_insurellm": "Jane Smith",
+      "signatory_customer": "John Doe",
+      "customer": "Velocity Auto Solutions",
+      "product": "Carllm",
+      "source": "knowledge-base/contracts/Contract with Velocity Auto Solutions for Carllm.md"
+    },
+    {
+      "tier": "Essential Tier",
+      "monthly_fee": 8000.0,
+      "term_months": 12,
+      "total_contract_value": 96000.0,
+      "pricing_notes": "Pricing is a flat monthly fee; annual price adjustments capped at 10%; notice period of 60 days.",
+      "start_date": "2025-03-08",
+      "signatory_insurellm": "Sarah Chen",
+      "signatory_customer": "Dr. Raymond Foster",
+      "customer": "WellCare Insurance Co.",
+      "product": "Healthllm",
+      "source": "knowledge-base/contracts/Contract with WellCare Insurance Co. for Healthllm.md"
+    }
+  ],
+  "employees": [
+    {
+      "job_title": "Backend Software Engineer",
+      "location": "San Francisco, California",
+      "current_salary": 115000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.8,
+      "recognitions": [
+        "Rising Star at the 2021 annual company gala for outstanding contributions.",
+        "Awarded the title of Senior Backend Software Engineer in March 2023 for exemplary performance in scaling backend services, reducing downtime by 30% over six months.",
+        "Received an overall performance rating of 4.8/5 in 2023.",
+        "Performance bonuses of $5,000 in 2021, $7,500 in 2022, and $10,000 in 2023 for various achievements."
+      ],
+      "name": "Alex Chen",
+      "source": "knowledge-base/employees/Alex Chen.md"
+    },
+    {
+      "job_title": "Sales Development Representative (SDR)",
+      "location": "Denver, Colorado",
+      "current_salary": 75000.0,
+      "hire_date": "2021-07-01",
+      "latest_performance_rating": 4.7,
+      "recognitions": [
+        "Insurellm \"SDR of the Year\" Award (2022)",
+        "Monthly MVP Recognition (3 times in 2023)"
+      ],
+      "name": "Alex Harper",
+      "source": "knowledge-base/employees/Alex Harper.md"
+    },
+    {
+      "job_title": "Sales Development Representative (SDR)",
+      "location": "Austin, Texas",
+      "current_salary": 65000.0,
+      "hire_date": "2022-11-01",
+      "latest_performance_rating": 4.0,
+      "recognitions": [
+        "Rated 'Outstanding' in 2023 for innovative lead-generation tactics which contributed to a 30% increase in qualified leads for the sales team.",
+        "Achieved 150% of sales target within the first three months of 2022.",
+        "Recognized by peers for promoting a supportive and high-energy team environment, often organizing team-building activities."
+      ],
+      "name": "Alex Thomson",
+      "source": "knowledge-base/employees/Alex Thomson.md"
+    },
+    {
+      "job_title": "HR Business Partner",
+      "location": "San Francisco, California",
+      "current_salary": 115000.0,
+      "hire_date": "2016-09-01",
+      "latest_performance_rating": 4.5,
+      "recognitions": [
+        "HR Excellence Award 2023 for diversity initiatives"
+      ],
+      "name": "Amanda Foster",
+      "source": "knowledge-base/employees/Amanda Foster.md"
+    },
+    {
+      "job_title": "Co-Founder & Chief Executive Officer (CEO)",
+      "location": "San Francisco, California",
+      "current_salary": 225000.0,
+      "hire_date": null,
+      "latest_performance_rating": null,
+      "recognitions": [],
+      "name": "Avery Lancaster",
+      "source": "knowledge-base/employees/Avery Lancaster.md"
+    },
+    {
+      "job_title": "Technical Support Specialist",
+      "location": "Phoenix, Arizona",
+      "current_salary": 62000.0,
+      "hire_date": "2021-10-01",
+      "latest_performance_rating": 3.3,
+      "recognitions": [
+        "Maintains 4.8/5 customer satisfaction rating"
+      ],
+      "name": "Brandon Walker",
+      "source": "knowledge-base/employees/Brandon Walker.md"
+    },
+    {
+      "job_title": "Solutions Engineer",
+      "location": "Remote (Based in Miami, Florida)",
+      "current_salary": 125000.0,
+      "hire_date": "2019-06-01",
+      "latest_performance_rating": 4.9,
+      "recognitions": [
+        "Solutions Engineer of the Year 2023"
+      ],
+      "name": "Carlos Rodriguez",
+      "source": "knowledge-base/employees/Carlos Rodriguez.md"
+    },
+    {
+      "job_title": "QA Engineer",
+      "location": "Austin, Texas",
+      "current_salary": 88000.0,
+      "hire_date": "2020-09-01",
+      "latest_performance_rating": 4.2,
+      "recognitions": [
+        "Quality Champion Award 2023 for preventing critical production bug"
+      ],
+      "name": "Daniel Park",
+      "source": "knowledge-base/employees/Daniel Park.md"
+    },
+    {
+      "job_title": "DevOps Engineer",
+      "location": "New York, New York",
+      "current_salary": 118000.0,
+      "hire_date": "2021-08-01",
+      "latest_performance_rating": 4.5,
+      "recognitions": [
+        "Implemented CI/CD pipelines reducing deployment time by 60%",
+        "Led migration to Kubernetes, improving system scalability and reliability"
+      ],
+      "name": "David Kim",
+      "source": "knowledge-base/employees/David Kim.md"
+    },
+    {
+      "job_title": "Account Executive",
+      "location": "Austin, Texas",
+      "current_salary": 70000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.8,
+      "recognitions": [
+        "Exceeded annual sales target by 30% in 2022.",
+        "Instrumental in acquiring 15 new corporate clients in half a year.",
+        "Received \"Employee of the Month\" award twice for outstanding contribution to team goals."
+      ],
+      "name": "Emily Carter",
+      "source": "knowledge-base/employees/Emily Carter.md"
+    },
+    {
+      "job_title": "Digital Marketing Specialist",
+      "location": "San Francisco, CA",
+      "current_salary": 75000.0,
+      "hire_date": "2020-02-01",
+      "latest_performance_rating": 4.9,
+      "recognitions": [
+        "Led the \"Tech the Halls\" campaign that resulted in a 50% increase in leads during the holiday season.",
+        "Enhanced Insurellm's email marketing strategy, achieving a 25% open rate increase.",
+        "Contributed to the launch of a customer referral program that resulted in a 15% growth in B2C customers."
+      ],
+      "name": "Emily Tran",
+      "source": "knowledge-base/employees/Emily Tran.md"
+    },
+    {
+      "job_title": "Chief Technology Officer",
+      "location": "San Francisco, California",
+      "current_salary": 285000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.9,
+      "recognitions": [],
+      "name": "James Wilson",
+      "source": "knowledge-base/employees/James Wilson.md"
+    },
+    {
+      "job_title": "Sales Development Representative",
+      "location": "Remote (Based in Denver, Colorado)",
+      "current_salary": 58000.0,
+      "hire_date": "2023-03-01",
+      "latest_performance_rating": 3.0,
+      "recognitions": [],
+      "name": "Jennifer Adams",
+      "source": "knowledge-base/employees/Jennifer Adams.md"
+    },
+    {
+      "job_title": "Frontend Developer",
+      "location": "Remote (Based in Seattle, Washington)",
+      "current_salary": 92000.0,
+      "hire_date": "2022-07-01",
+      "latest_performance_rating": 4.1,
+      "recognitions": [
+        "Delivered features on time with good code quality.",
+        "Good start as Junior Developer. Eager to learn and receptive to feedback.",
+        "Adequate performance with some challenges. Struggled with React state management initially but improved after mentoring.",
+        "Solid transition to Frontend Developer role. Showed improvement in technical skills but needed more guidance on complex features."
+      ],
+      "name": "Jessica Liu",
+      "source": "knowledge-base/employees/Jessica Liu.md"
+    },
+    {
+      "job_title": "Sales Development Representative (SDR)",
+      "location": "Austin, Texas",
+      "current_salary": 65000.0,
+      "hire_date": "2021-06-01",
+      "latest_performance_rating": null,
+      "recognitions": [
+        "SDR of the Month for three consecutive months"
+      ],
+      "name": "Jordan Blake",
+      "source": "knowledge-base/employees/Jordan Blake.md"
+    },
+    {
+      "job_title": "Frontend Software Engineer",
+      "location": "Austin, Texas",
+      "current_salary": 92000.0,
+      "hire_date": "2018-06-01",
+      "latest_performance_rating": 3.0,
+      "recognitions": [
+        "Exceeds Expectations in 2019 and 2021",
+        "2021: Recognized for leadership during the customer portal project; received the \u201cInnovation Award\u201d",
+        "Participated in Insurellm Code Reviews and Feedback Group",
+        "Active in Diversity and Inclusion committee"
+      ],
+      "name": "Jordan K. Bishop",
+      "source": "knowledge-base/employees/Jordan K. Bishop.md"
+    },
+    {
+      "job_title": "Mobile Developer",
+      "location": "San Francisco, California",
+      "current_salary": 128000.0,
+      "hire_date": "2020-05-01",
+      "latest_performance_rating": 4.6,
+      "recognitions": [
+        "Mobile Innovation Award 2023 for Android app launch"
+      ],
+      "name": "Kevin Zhang",
+      "source": "knowledge-base/employees/Kevin Zhang.md"
+    },
+    {
+      "job_title": "Marketing Manager",
+      "location": "Austin, Texas",
+      "current_salary": 105000.0,
+      "hire_date": "2019-04-01",
+      "latest_performance_rating": 4.7,
+      "recognitions": [
+        "Marketing Excellence Award 2023, led award-winning rebranding campaign"
+      ],
+      "name": "Lisa Anderson",
+      "source": "knowledge-base/employees/Lisa Anderson.md"
+    },
+    {
+      "job_title": "Customer Success Manager",
+      "location": "New York, New York",
+      "current_salary": 98000.0,
+      "hire_date": "2020-04-01",
+      "latest_performance_rating": 4.7,
+      "recognitions": [
+        "Customer Champion Award 2023 for highest NPS scores"
+      ],
+      "name": "Marcus Johnson",
+      "source": "knowledge-base/employees/Marcus Johnson.md"
+    },
+    {
+      "job_title": "Data Engineer",
+      "location": "Austin, Texas",
+      "current_salary": 120000.0,
+      "hire_date": null,
+      "latest_performance_rating": null,
+      "recognitions": [
+        "Insurellm Innovator of the Year 2023 (IIOTY 2023)"
+      ],
+      "name": "Maxine Thompson",
+      "source": "knowledge-base/employees/Maxine Thompson.md"
+    },
+    {
+      "job_title": "Data Engineer",
+      "location": "New York, New York",
+      "current_salary": 110000.0,
+      "hire_date": "2021-03-01",
+      "latest_performance_rating": 4.3,
+      "recognitions": [
+        "Optimized ETL processes reducing processing time by 45%",
+        "Delivered critical data infrastructure improvements",
+        "Led successful migration to Snowflake",
+        "Strong technical expertise and project management"
+      ],
+      "name": "Maya Thompson",
+      "source": "knowledge-base/employees/Maya Thompson.md"
+    },
+    {
+      "job_title": "Account Executive",
+      "location": "Chicago, Illinois",
+      "current_salary": 95000.0,
+      "hire_date": null,
+      "latest_performance_rating": 3.4,
+      "recognitions": [
+        "Sales Excellence Award 2021",
+        "President's Club member 2019",
+        "President's Club member 2021"
+      ],
+      "name": "Michael O'Brien",
+      "source": "knowledge-base/employees/Michael O'Brien.md"
+    },
+    {
+      "job_title": "Product Designer",
+      "location": "New York, New York",
+      "current_salary": 118000.0,
+      "hire_date": "2019-02-01",
+      "latest_performance_rating": 4.8,
+      "recognitions": [
+        "Design Excellence Award 2023",
+        "Featured in UX Design Magazine for Rellm case study"
+      ],
+      "name": "Michelle Rivera",
+      "source": "knowledge-base/employees/Michelle Rivera.md"
+    },
+    {
+      "job_title": "Business Intelligence Analyst",
+      "location": "Chicago, Illinois",
+      "current_salary": 82000.0,
+      "hire_date": null,
+      "latest_performance_rating": 3.5,
+      "recognitions": [],
+      "name": "Nina Patel",
+      "source": "knowledge-base/employees/Nina Patel.md"
+    },
+    {
+      "job_title": "Backend Software Engineer",
+      "location": "Austin, Texas",
+      "current_salary": 125000.0,
+      "hire_date": null,
+      "latest_performance_rating": 5.0,
+      "recognitions": [
+        "Won 'Best Overall Solution' at Insurellm Hackathon in 2022."
+      ],
+      "name": "Oliver Spencer",
+      "source": "knowledge-base/employees/Oliver Spencer.md"
+    },
+    {
+      "job_title": "Senior Data Scientist",
+      "location": "San Francisco, California",
+      "current_salary": 145000.0,
+      "hire_date": "2018-03-01",
+      "latest_performance_rating": 4.9,
+      "recognitions": [
+        "Data Science Excellence Award 2023",
+        "featured in InsureTech Innovation Magazine"
+      ],
+      "name": "Priya Sharma",
+      "source": "knowledge-base/employees/Priya Sharma.md"
+    },
+    {
+      "job_title": "Product Manager",
+      "location": "San Francisco, California",
+      "current_salary": 135000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.6,
+      "recognitions": [
+        "Exceptional year with successful launch of AI-powered claims prediction feature. Strong leadership and stakeholder management."
+      ],
+      "name": "Rachel Martinez",
+      "source": "knowledge-base/employees/Rachel Martinez.md"
+    },
+    {
+      "job_title": "Senior Full Stack Engineer",
+      "location": "San Francisco, California",
+      "current_salary": 152000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.8,
+      "recognitions": [
+        "Engineering Excellence Award 2023",
+        "Technical Leadership Award 2021"
+      ],
+      "name": "Robert Chen",
+      "source": "knowledge-base/employees/Robert Chen.md"
+    },
+    {
+      "job_title": "HR Generalist",
+      "location": "Denver, Colorado",
+      "current_salary": 70000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.0,
+      "recognitions": [
+        "Promoted to HR Generalist in 2021",
+        "Completed the HR Leadership Development Program in 2022",
+        "Involved in launching Diversity and Inclusion programs in 2023",
+        "Improved handling of employee grievances after training workshops in 2023",
+        "Contributions to company culture recognized with salary increase in 2023"
+      ],
+      "name": "Samantha Greene",
+      "source": "knowledge-base/employees/Samantha Greene.md"
+    },
+    {
+      "job_title": "Senior Data Scientist",
+      "location": "Austin, Texas",
+      "current_salary": 115000.0,
+      "hire_date": null,
+      "latest_performance_rating": 4.5,
+      "recognitions": [
+        "Led several projects that improved customer segmentation strategies, resulting in a 15% increase in customer retention.",
+        "Received recognition for the success of the \"Risk Assessment Model\" project.",
+        "Exhibited a solid performance during the initial year as a Senior Data Scientist but had struggles adapting to new leadership expectations.",
+        "There was notable improvement in performance. Worked to enhance model accuracy, leading to improved risk assessment outcomes for B2C customers.",
+        "Samuel exceeded expectations, successfully leading a cross-departmental project on AI-driven underwriting processes."
+      ],
+      "name": "Samuel Trenton",
+      "source": "knowledge-base/employees/Samuel Trenton.md"
+    },
+    {
+      "job_title": "UX Designer",
+      "location": "Remote (Based in Portland, Oregon)",
+      "current_salary": 95000.0,
+      "hire_date": "2022-01-01",
+      "latest_performance_rating": 4.4,
+      "recognitions": [
+        "Led successful Homellm redesign project.",
+        "Conducted comprehensive user research resulting in 35% improvement in user satisfaction scores."
+      ],
+      "name": "Sarah Williams",
+      "source": "knowledge-base/employees/Sarah Williams.md"
+    },
+    {
+      "job_title": "Junior Backend Developer",
+      "location": "Austin, Texas",
+      "current_salary": 75000.0,
+      "hire_date": "2022-08-01",
+      "latest_performance_rating": 3.2,
+      "recognitions": [],
+      "name": "Tyler Brooks",
+      "source": "knowledge-base/employees/Tyler Brooks.md"
+    }
+  ]
+}

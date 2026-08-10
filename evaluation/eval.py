@@ -1,9 +1,11 @@
 import sys
 import math
+import time
 from pydantic import BaseModel, Field
 from litellm import completion
 from dotenv import load_dotenv
 
+from evaluation.logger import append as log_append
 from evaluation.test import TestQuestion, load_tests
 from implementation.answer import answer_question as default_answer_question
 from implementation.answer import fetch_context as default_fetch_context
@@ -13,6 +15,10 @@ load_dotenv(override=True)
 
 MODEL = "gpt-4.1-nano"
 db_name = "vector_db"
+
+# A 150-test run saturates OpenAI's tokens-per-minute limit; let litellm back off and
+# retry rather than losing the whole run to one 429.
+NUM_RETRIES = 6
 
 
 class RetrievalEval(BaseModel):
@@ -78,22 +84,8 @@ def calculate_ndcg(keyword: str, retrieved_docs: list, k: int = 10) -> float:
     return dcg / idcg if idcg > 0 else 0.0
 
 
-def evaluate_retrieval(
-    test: TestQuestion, k: int = 10, fetch_context_fn=default_fetch_context
-) -> RetrievalEval:
-    """
-    Evaluate retrieval performance for a test question.
-
-    Args:
-        test: TestQuestion object containing question and keywords
-        k: Number of top documents to retrieve (default 10)
-        fetch_context_fn: backend's fetch_context(question) -> list of docs
-
-    Returns:
-        RetrievalEval object with MRR, nDCG, and keyword coverage metrics
-    """
-    retrieved_docs = fetch_context_fn(test.question)
-
+def _score_retrieval(test: TestQuestion, retrieved_docs: list, k: int = 10) -> RetrievalEval:
+    """MRR/nDCG/coverage for docs already retrieved - pure string matching, no LLM call."""
     # Calculate MRR (average across all keywords)
     mrr_scores = [calculate_mrr(keyword, retrieved_docs) for keyword in test.keywords]
     avg_mrr = sum(mrr_scores) / len(mrr_scores) if mrr_scores else 0.0
@@ -116,9 +108,27 @@ def evaluate_retrieval(
     )
 
 
+def evaluate_retrieval(
+    test: TestQuestion, k: int = 10, fetch_context_fn=default_fetch_context
+) -> RetrievalEval:
+    """
+    Evaluate retrieval performance for a test question.
+
+    Args:
+        test: TestQuestion object containing question and keywords
+        k: Number of top documents to retrieve (default 10)
+        fetch_context_fn: backend's fetch_context(question) -> list of docs
+
+    Returns:
+        RetrievalEval object with MRR, nDCG, and keyword coverage metrics
+    """
+    retrieved_docs = fetch_context_fn(test.question)
+    return _score_retrieval(test, retrieved_docs, k)
+
+
 def evaluate_answer(
     test: TestQuestion, answer_question_fn=default_answer_question
-) -> tuple[AnswerEval, str, list]:
+) -> tuple[AnswerEval, str, list, float]:
     """
     Evaluate answer quality using LLM-as-a-judge (async).
 
@@ -127,9 +137,13 @@ def evaluate_answer(
         answer_question_fn: backend's answer_question(question) -> (answer, docs)
 
     Returns:
-        Tuple of (AnswerEval object, generated_answer string, retrieved_docs list)
+        Tuple of (AnswerEval object, generated_answer string, retrieved_docs list,
+        latency_seconds for the answer_question_fn call - judge time excluded, so
+        this reflects what a real user of the backend would wait for)
     """
+    start = time.perf_counter()
     generated_answer, retrieved_docs = answer_question_fn(test.question)
+    latency_seconds = time.perf_counter() - start
 
     # LLM judge prompt
     judge_messages = [
@@ -158,31 +172,121 @@ Provide detailed feedback and scores from 1 (very poor) to 5 (ideal) for each di
     ]
 
     # Call LLM judge with structured outputs (async)
-    judge_response = completion(model=MODEL, messages=judge_messages, response_format=AnswerEval)
+    judge_response = completion(
+        model=MODEL,
+        messages=judge_messages,
+        response_format=AnswerEval,
+        num_retries=NUM_RETRIES,
+    )
 
     answer_eval = AnswerEval.model_validate_json(judge_response.choices[0].message.content)
 
-    return answer_eval, generated_answer, retrieved_docs
+    return answer_eval, generated_answer, retrieved_docs, latency_seconds
 
 
-def evaluate_all_retrieval(fetch_context_fn=default_fetch_context):
-    """Evaluate all retrieval tests."""
+def _safely(evaluate, test, index: int):
+    """
+    Run one test, converting a failure into a reportable error string.
+
+    The guard has to live inside the generators below: an exception escaping a
+    generator closes it for good, so one failed API call partway through a run
+    would discard every test after it as well as every result before it.
+    """
+    try:
+        return evaluate(), None
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        print(f"  test {index} failed - {error}")
+        return None, error
+
+
+def _filtered_tests(categories: set[str] | None) -> list[TestQuestion]:
     tests = load_tests()
+    if categories:
+        tests = [t for t in tests if t.category in categories]
+    return tests
+
+
+def evaluate_all_retrieval(
+    fetch_context_fn=default_fetch_context, categories: set[str] | None = None, log_path=None
+):
+    """Evaluate retrieval for tests in `categories` (all, if None). Yields
+    (test, result, progress, error); on failure result is None and error is a string.
+
+    If log_path is given, appends one JSONL record per scored test - question,
+    keywords, retrieved sources, and the metrics - for offline analysis."""
+    tests = _filtered_tests(categories)
     total_tests = len(tests)
     for index, test in enumerate(tests):
-        result = evaluate_retrieval(test, fetch_context_fn=fetch_context_fn)
+        def _run():
+            docs = fetch_context_fn(test.question)
+            result = _score_retrieval(test, docs)
+            if log_path:
+                log_append(
+                    log_path,
+                    {
+                        "question": test.question,
+                        "category": test.category,
+                        "keywords": test.keywords,
+                        "mrr": result.mrr,
+                        "ndcg": result.ndcg,
+                        "keyword_coverage": result.keyword_coverage,
+                        "retrieved_sources": [d.metadata.get("source") for d in docs],
+                    },
+                )
+            return result
+
+        result, error = _safely(_run, test, index)
         progress = (index + 1) / total_tests
-        yield test, result, progress
+        yield test, result, progress, error
 
 
-def evaluate_all_answers(answer_question_fn=default_answer_question):
-    """Evaluate all answers to tests using batched async execution."""
-    tests = load_tests()
+def evaluate_all_answers(
+    answer_question_fn=default_answer_question,
+    categories: set[str] | None = None,
+    log_path=None,
+    extra_fn=None,
+):
+    """Evaluate answers for tests in `categories` (all, if None). Yields
+    (test, result, progress, error); on failure result is None and error is a string.
+
+    If log_path is given, appends one JSONL record per scored test - question,
+    generated answer, retrieved sources, judge feedback/scores, retrieval metrics
+    computed on the same retrieved docs (free - no extra LLM call), and whatever
+    cheap extra state `extra_fn()` returns (e.g. the wiki agent's page picks)."""
+    tests = _filtered_tests(categories)
     total_tests = len(tests)
     for index, test in enumerate(tests):
-        result = evaluate_answer(test, answer_question_fn=answer_question_fn)[0]
+        def _run():
+            answer_eval, generated_answer, retrieved_docs, latency_seconds = evaluate_answer(
+                test, answer_question_fn=answer_question_fn
+            )
+            if log_path:
+                retrieval = _score_retrieval(test, retrieved_docs)
+                record = {
+                    "question": test.question,
+                    "category": test.category,
+                    "keywords": test.keywords,
+                    "reference_answer": test.reference_answer,
+                    "generated_answer": generated_answer,
+                    "retrieved_sources": [d.metadata.get("source") for d in retrieved_docs],
+                    "mrr": retrieval.mrr,
+                    "ndcg": retrieval.ndcg,
+                    "keyword_coverage": retrieval.keyword_coverage,
+                    "accuracy": answer_eval.accuracy,
+                    "completeness": answer_eval.completeness,
+                    "relevance": answer_eval.relevance,
+                    "feedback": answer_eval.feedback,
+                    "latency_seconds": latency_seconds,
+                }
+                if extra_fn:
+                    record.update(extra_fn() or {})
+                log_append(log_path, record)
+            return answer_eval
+
+        result, error = _safely(_run, test, index)
         progress = (index + 1) / total_tests
-        yield test, result, progress
+        yield test, result, progress, error
 
 
 def run_cli_evaluation(test_number: int):
@@ -223,7 +327,7 @@ def run_cli_evaluation(test_number: int):
     print("Answer Evaluation")
     print(f"{'=' * 80}")
 
-    answer_result, generated_answer, retrieved_docs = evaluate_answer(test)
+    answer_result, generated_answer, retrieved_docs, latency_seconds = evaluate_answer(test)
 
     print(f"\nGenerated Answer:\n{generated_answer}")
     print(f"\nFeedback:\n{answer_result.feedback}")
@@ -231,6 +335,7 @@ def run_cli_evaluation(test_number: int):
     print(f"  Accuracy: {answer_result.accuracy:.2f}/5")
     print(f"  Completeness: {answer_result.completeness:.2f}/5")
     print(f"  Relevance: {answer_result.relevance:.2f}/5")
+    print(f"  Latency: {latency_seconds:.2f}s")
     print(f"\n{'=' * 80}\n")
 
 

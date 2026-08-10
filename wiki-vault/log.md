@@ -13,3 +13,13 @@
 
 ## [2026-07-29] update | Added company/Insurellm.md hub page - resolves every dangling [[Insurellm]] link (1 page)
 
+## [2026-08-04] update | Regenerated employees/Carlos Rodriguez.md - original bulk build left it empty (1 page)
+
+## [2026-08-04] update | Added synthesis/Contract Metrics.md and synthesis/Compensation & Recognition.md - deterministic aggregates from extracted facts, not LLM-summarized (2 pages)
+
+## [2026-08-04] update | Added synthesis/Contract Metrics.md and synthesis/Compensation & Recognition.md; replaced employee/customer index summaries with fact-dense ones from extracted facts (64 refreshed); added routing_notes.md, now inlined into index.md
+
+## [2026-08-04] update | Reverted 0 employee/customer index summaries to the original narrative ones - fact-dense summaries measurably hurt relationship/spanning scores despite helping holistic; routing_notes.md kept
+
+## [2026-08-04] update | Reverted 64 employee/customer index summaries to the original narrative ones - fact-dense summaries measurably hurt relationship/spanning scores despite helping holistic; routing_notes.md kept
+

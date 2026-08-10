@@ -14,9 +14,16 @@ def format_context(context):
     return result
 
 
+def as_text(content):
+    """Gradio 6's Chatbot normalizes plain-string content into [{"type": "text", "text": ...}]."""
+    if isinstance(content, list):
+        return "".join(part.get("text", "") for part in content if isinstance(part, dict))
+    return content
+
+
 def chat(history):
-    last_message = history[-1]["content"]
-    prior = history[:-1]
+    last_message = as_text(history[-1]["content"])
+    prior = [{**m, "content": as_text(m["content"])} for m in history[:-1]]
     answer, context = answer_question(last_message, prior)
     history.append({"role": "assistant", "content": answer})
     return history, format_context(context)
@@ -28,14 +35,12 @@ def main():
 
     theme = gr.themes.Soft(font=["Inter", "system-ui", "sans-serif"])
 
-    with gr.Blocks(title="Insurellm Expert Assistant", theme=theme) as ui:
+    with gr.Blocks(title="Insurellm Expert Assistant") as ui:
         gr.Markdown("# 🏢 Insurellm Expert Assistant\nAsk me anything about Insurellm!")
 
         with gr.Row():
             with gr.Column(scale=1):
-                chatbot = gr.Chatbot(
-                    label="💬 Conversation", height=600, type="messages", show_copy_button=True
-                )
+                chatbot = gr.Chatbot(label="💬 Conversation", height=600, buttons=["copy"])
                 message = gr.Textbox(
                     label="Your Question",
                     placeholder="Ask anything about Insurellm...",
@@ -54,7 +59,7 @@ def main():
             put_message_in_chatbot, inputs=[message, chatbot], outputs=[message, chatbot]
         ).then(chat, inputs=chatbot, outputs=[chatbot, context_markdown])
 
-    ui.launch(inbrowser=True)
+    ui.launch(inbrowser=True, theme=theme)
 
 
 if __name__ == "__main__":
