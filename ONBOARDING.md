@@ -97,7 +97,7 @@ insurellm-rag/
 ├── app.py                   ← THE MAIN CHATBOT. A web page you chat with. Uses implementation/ only.
 ├── wiki_app.py               ← WIKI AGENT CHATBOT + instrumentation panel (pages read, context size,
 │                                per-question cost, Obsidian-style graph of the pages used).
-├── evaluator.py              ← A/B TESTING DASHBOARD. Compares "Vector RAG" vs "Wiki Agent" side by side.
+├── evaluator.py              ← Evaluation dashboard for five selectable backends + saved-run comparisons.
 ├── pyproject.toml            ← the project's "shopping list" of required software packages
 ├── .env.example               ← template for your secret API key file
 └── vector_db/, preprocessed_db/ (created when you run ingest scripts — not checked into git)
@@ -110,7 +110,7 @@ the fix is usually "re-run the script that built it," not "hand-edit it."
 
 ---
 
-## 3. The three pipelines, explained
+## 3. The core pipelines, explained
 
 ### Pipeline 1 — Basic Vector RAG (`implementation/`)
 
@@ -171,14 +171,11 @@ question → rewrite → search (x2) → merge → re-rank → top 10 → answer
 double-checks their search terms, searches twice, and re-reads the shortlist
 before deciding what's actually useful.
 
-⚠️ **Heads-up:** `pro_implementation/answer.py` is hardcoded to use
-`groq/openai/gpt-oss-120b` (a model served via Groq, routed through the
-`litellm` library) rather than OpenAI directly. That means it needs a
-`GROQ_API_KEY` environment variable that **is not currently in
-`.env.example`**. If you try to run it and get an authentication error, that's
-why — add `GROQ_API_KEY=...` to your `.env` file, or edit the `MODEL` constant
-near the top of the file back to `"openai/gpt-4.1-nano"` (already there,
-commented out) to use OpenAI instead.
+The current `pro_implementation/answer.py` uses `openai/gpt-4.1-nano` through
+LiteLLM. The benchmark report says an earlier intended Groq model was not used
+because no Groq key was configured; the checked-in implementation now runs on
+OpenAI. Its separate index is built at `preprocessed_db/` by
+`pro_implementation/ingest.py`.
 
 ### Pipeline 3 — Wiki Agent (`wiki_implementation/` + `wiki-vault/`)
 
@@ -228,6 +225,17 @@ and exports the whole link structure as `wiki_implementation/graph_data.json`
 (nodes = pages, links = who references whom). Nothing in this repo currently
 *displays* that JSON — see "What could be connected" below.
 
+Two additional backends are available in the evaluation dashboard:
+
+- **Iterative Wiki Agent** (`wiki_implementation/answer_iterative.py`) plans
+  which pages to read, critiques the retrieved pages for missing information,
+  and can make up to three retrieval rounds. It uses the same checked-in wiki
+  as the single-pass Wiki Agent.
+- **Orchestrator** (`orchestrator/answer.py`) expands the query and tries
+  vector RAG first. If its answer step judges the retrieved context insufficient,
+  it asks the iterative Wiki Agent to retrieve more pages, then composes a final
+  answer from both sets of context. It uses both `vector_db/` and `wiki-vault/`.
+
 ### The evaluation harness (`evaluation/` + `evaluator.py`)
 
 This is how you tell whether one pipeline is actually better than another,
@@ -243,10 +251,12 @@ instead of guessing.
   - **Answer quality**: an LLM acts as a judge, comparing the generated answer
     to the reference answer and scoring **accuracy**, **completeness**, and
     **relevance** on a 1–5 scale, with written feedback.
-- `evaluator.py` is a visual dashboard (a second, separate web page) that runs
-  this evaluation for either the "Vector RAG" backend or the "Wiki Agent"
-  backend and displays color-coded results (green/orange/red) so you can
-  compare them at a glance. A run of 150 tests can hit OpenAI's per-minute
+- `evaluator.py` is a visual dashboard (a second, separate web page) with five
+  selectable backends: **Vector RAG**, **Pro RAG (agentic)**, **Wiki Agent**,
+  **Wiki Agent (iterative)**, and **Orchestrator (RAG + Wiki fallback)**. It
+  runs retrieval and answer evaluations separately, displays color-coded
+  scores, and can compare saved answer-evaluation logs from multiple runs.
+  A run of 150 tests can hit OpenAI's per-minute
   token limit, so failures are tolerated: any test that errors is skipped, the
   averages cover only the tests that scored, and the dashboard shows an amber
   "Partial results: N of 150 scored" banner with a breakdown by error type
@@ -268,14 +278,14 @@ instead of guessing.
                                           implementation/ingest.py (builds it)
 
 
-                  ┌───────────────┐
-                  │ evaluator.py  │  ── A/B dashboard, wired to TWO backends:
-                  └───┬───────┬───┘
-                      │       │
-        implementation/answer.py    wiki_implementation/answer.py
-           (Vector RAG)                    (Wiki Agent)
-                      │                          │
-                 vector_db/                 wiki-vault/
+                  ┌────────────────────────┐
+                  │ evaluator.py           │
+                  │ five selectable backends│
+                  └────────────────────────┘
+                    │       │       │       │       │
+              Vector RAG  Pro RAG   Wiki  Wiki iterative  Orchestrator
+                 │          │        │        │              │
+             vector_db/ preprocessed_db/ wiki-vault/ wiki-vault/ vector_db/ + wiki-vault/
 
 
               evaluation/eval.py  ── reusable scoring engine; defaults to
@@ -285,22 +295,19 @@ instead of guessing.
                                       an argument.
 ```
 
-**Not currently wired into the chatbot or the dashboard:**
+The **chat apps** and **evaluation dashboard** have different backend wiring:
 
-- **`pro_implementation/answer.py`** (the Advanced RAG pipeline) exists and
-  works standalone, but nothing in `app.py` or `evaluator.py` calls it yet.
-  To try it in the chat UI, you'd change the import at the top of `app.py`
-  from `from implementation.answer import answer_question` to
-  `from pro_implementation.answer import answer_question`. To add it to the
-  A/B dashboard, add a third entry to the `BACKENDS` dictionary near the top
-  of `evaluator.py`.
-- **`wiki_implementation/graph_data.py`**'s output
-  (`wiki_implementation/graph_data.json`) isn't consumed by anything in this
-  repo yet — it's raw material for a future graph-visualization view (like
-  Obsidian's built-in graph view) that doesn't exist here yet.
-
-This "not wired up yet" state is intentional — it's what makes the repo a
-place to *experiment*: each pipeline is independent and swappable.
+- `app.py` uses Vector RAG. `wiki_app.py` uses the Wiki Agent and shows its
+  retrieval instrumentation. The Pro RAG, iterative wiki, and orchestrator
+  backends are currently available through the evaluation dashboard, not
+  separate chat apps.
+- `evaluator.py` registers all five backends in its `BACKENDS` dictionary.
+  Pro RAG requires its own `preprocessed_db/`, so build that index before
+  evaluating it. The other vector-based backends use `vector_db/`; wiki-based
+  backends use the checked-in `wiki-vault/`.
+- `wiki_implementation/graph_data.py` exports wiki links to JSON. The wiki
+  chat app renders a graph for pages opened in a conversation; the exported
+  `graph_data.json` itself is not used by the evaluator.
 
 ---
 
@@ -394,9 +401,8 @@ deeper exploration.
 uv run python pro_implementation/ingest.py
 ```
 This builds a second, separate database at `preprocessed_db/` using the
-smarter LLM-driven chunking described in section 3. Remember the
-`GROQ_API_KEY` caveat from section 3 if you plan to also run
-`pro_implementation/answer.py` afterward with its default model.
+smarter LLM-driven chunking described in section 3. The Pro RAG backend in
+`evaluator.py` uses this database, so build it before selecting that backend.
 
 ### Step 6 (optional) — Build/rebuild the wiki
 
@@ -432,12 +438,13 @@ reads `wiki-vault/` only and makes no API calls, so it's free and instant.
 ```powershell
 uv run python evaluator.py
 ```
-**What happens:** opens a second dashboard (again at `http://localhost:7860`
+**What happens:** opens the evaluation dashboard (again at `http://localhost:7860`
 — close the chatbot from Step 4 first, or Gradio will pick a different port
-like `7861` and print it in the terminal). Choose "Vector RAG" or "Wiki
-Agent" from the dropdown and click through to see color-coded scores: green
-means good, orange means borderline, red means needs attention. If some tests
-error out, you'll get an amber partial-results banner instead of losing the run.
+like `7861` and print it in the terminal). Choose one of the five backends and
+run retrieval or answer evaluation. The dashboard also lets you select saved
+answer logs and generate a comparison report. Build `preprocessed_db/` first
+if you plan to evaluate Pro RAG. Scores are color-coded green/orange/red. If
+some tests error out, the dashboard shows partial results and the failure types.
 
 Run `uv run python test_evaluator.py` to sanity-check that failure handling —
 it fault-injects a failing backend, so it makes no API calls and costs nothing.
