@@ -1,9 +1,9 @@
 """
-Turns two evaluation JSONL logs (see evaluation/logger.py) into a side-by-side
-comparison: accuracy/completeness/relevance, latency, and cost. Orchestrator-style
-logs (with a "path_taken" field) also get broken down by path, so you can see
-whether the cheap RAG-only path stays accurate or is quietly getting things wrong
-while confidently skipping the wiki fallback.
+Turns any number of evaluation JSONL logs (see evaluation/logger.py) into a
+side-by-side comparison: accuracy/completeness/relevance, latency, and cost.
+Orchestrator-style logs (with a "path_taken" field) also get broken down by path,
+so you can see whether the cheap RAG-only path stays accurate or is quietly
+getting things wrong while confidently skipping the wiki fallback.
 
 Pure functions only - no Gradio, no file I/O beyond reading the log itself - so
 this is unit-testable on synthetic records (see test_compare_report.py) and
@@ -20,6 +20,7 @@ calls to a different model.
 """
 
 import json
+import re
 from pathlib import Path
 
 import altair as alt
@@ -27,6 +28,26 @@ import litellm
 import pandas as pd
 
 ASSUMED_MODEL = "gpt-5-mini"
+
+
+def short_label(path: str | Path) -> str:
+    """Readable backend name from a log filename. The raw stem
+    ("20260807-091447_pro_rag_(agentic)_answers") overflows chart legends and
+    table headers - both were visibly truncated before this existed."""
+    stem = Path(path).stem
+    trimmed = re.sub(r"_answers$", "", re.sub(r"^\d{8}-\d{6}_", "", stem)).replace("_", " ")
+    return trimmed or stem
+
+
+def unique_labels(paths: list[str | Path]) -> list[str]:
+    """short_label() per path, disambiguated by run time when two logs of the same
+    backend are compared - identical labels would silently merge two runs into one
+    chart series and one table column."""
+    labels = [short_label(p) for p in paths]
+    return [
+        f"{label} ({Path(p).stem[9:15]})" if labels.count(label) > 1 else label
+        for label, p in zip(labels, paths)
+    ]
 
 
 def load_log(path: str | Path) -> list[dict]:
@@ -107,18 +128,16 @@ def summarize_by_category(records: list[dict]) -> dict[str, dict]:
     return {category: summarize(group_records) for category, group_records in groups.items()}
 
 
-def category_comparison_dataframe(
-    baseline_name: str, baseline_records: list[dict], orchestrator_name: str, orchestrator_records: list[dict]
-) -> pd.DataFrame:
-    """Long-format (Category, Backend, Accuracy) rows, one pair per category - the
-    input category_comparison_chart() needs to draw two bars per category."""
-    baseline_by_category = summarize_by_category(baseline_records)
-    orchestrator_by_category = summarize_by_category(orchestrator_records)
-    categories = sorted(set(baseline_by_category) | set(orchestrator_by_category))
+def category_comparison_dataframe(named_records: list[tuple[str, list[dict]]]) -> pd.DataFrame:
+    """Long-format (Category, Backend, Accuracy) rows, one per backend per category
+    - the input category_comparison_chart() needs to draw one bar per backend
+    within each category group."""
+    by_backend = [(name, summarize_by_category(records)) for name, records in named_records]
+    categories = sorted(set().union(*(set(by_category) for _, by_category in by_backend)) if by_backend else set())
 
     rows = []
     for category in categories:
-        for name, by_category in ((baseline_name, baseline_by_category), (orchestrator_name, orchestrator_by_category)):
+        for name, by_category in by_backend:
             accuracy = by_category.get(category, {}).get("accuracy")
             if accuracy is not None:
                 rows.append({"Category": category, "Backend": name, "Accuracy": accuracy})
@@ -126,23 +145,43 @@ def category_comparison_dataframe(
 
 
 def category_comparison_chart(df: pd.DataFrame) -> alt.Chart:
-    """True side-by-side grouped bars, two per category - one for each backend.
+    """True side-by-side grouped bars, one per backend per category.
     gr.BarPlot's `color=` parameter only stacks bars, it has no grouped/clustered
     mode in this Gradio version; Altair's `xOffset` encoding (sharing one
     category axis, offsetting bars within each category by Backend) is what
     actually produces the grouped layout, so the chart is built directly with
-    Altair and shown via gr.Plot instead of gr.BarPlot."""
+    Altair and shown via gr.Plot instead of gr.BarPlot.
+
+    Width scales with bar count (categories x backends) rather than being fixed:
+    at a fixed 460px, three backends over seven categories crammed 21 bars into
+    space sized for 14 and pushed the legend out of the container. The legend sits
+    on top for the same reason - a right-hand legend competes for width with the
+    plot, and backend names are long.
+
+    `clip=True` is load-bearing, not decoration. The y domain starts at 1 (the
+    lowest score the judge can give, so a 0-baseline wastes a fifth of the plot),
+    but bar marks are still drawn from 0 - unclipped they run straight through the
+    axis and over the category labels below it. Clipping trims each bar at the
+    domain floor instead.
+
+    Backend order in the legend and within each group follows the order the logs
+    were selected in (df row order), so the bars read left-to-right in the same
+    order as the report table's columns."""
+    bars = max(df["Category"].nunique() * df["Backend"].nunique(), 1)
+    backend_order = list(dict.fromkeys(df["Backend"]))
     return (
         alt.Chart(df)
-        .mark_bar()
+        .mark_bar(clip=True)
         .encode(
-            x=alt.X("Category:N", title="Category"),
-            xOffset=alt.XOffset("Backend:N"),
-            y=alt.Y("Accuracy:Q", title="Accuracy", scale=alt.Scale(domain=[1, 5])),
-            color=alt.Color("Backend:N", title="Backend"),
-            tooltip=["Category", "Backend", "Accuracy"],
+            x=alt.X("Category:N", title=None, axis=alt.Axis(labelAngle=-30)),
+            xOffset=alt.XOffset("Backend:N", sort=backend_order),
+            y=alt.Y("Accuracy:Q", title="Accuracy (1-5)", scale=alt.Scale(domain=[1, 5])),
+            color=alt.Color(
+                "Backend:N", title=None, sort=backend_order, legend=alt.Legend(orient="top", columns=1)
+            ),
+            tooltip=["Category", "Backend", alt.Tooltip("Accuracy:Q", format=".2f")],
         )
-        .properties(title="Answer Accuracy by Category", width=460, height=380)
+        .properties(title="Answer Accuracy by Category", width=max(360, 26 * bars), height=320)
     )
 
 
@@ -150,18 +189,18 @@ def _fmt(value: float | None, suffix: str = "", digits: int = 2) -> str:
     return f"{value:.{digits}f}{suffix}" if value is not None else "n/a"
 
 
-def render_report_html(
-    baseline_name: str,
-    baseline_summary: dict,
-    orchestrator_name: str,
-    orchestrator_summary: dict,
-    path_split: dict | None = None,
-    category_split: tuple[dict, dict] | None = None,
-) -> str:
+def render_report_html(named_records: list[tuple[str, list[dict]]]) -> str:
+    """One table column per backend, for however many logs were selected. Takes
+    records rather than pre-computed summaries so the caller doesn't have to thread
+    three parallel lists (summaries, path splits, category splits) through; every
+    aggregation below is a pure function of the records."""
+    names = [name for name, _ in named_records]
+    summaries = [summarize(records) for _, records in named_records]
+    header = "".join(f"<th>{name}</th>" for name in names)
+
     def metric_row(label, key, suffix="", digits=2):
-        b = _fmt(baseline_summary.get(key), suffix, digits)
-        o = _fmt(orchestrator_summary.get(key), suffix, digits)
-        return f"<tr><td>{label}</td><td>{b}</td><td>{o}</td></tr>"
+        cells = "".join(f"<td>{_fmt(s.get(key), suffix, digits)}</td>" for s in summaries)
+        return f"<tr><td>{label}</td>{cells}</tr>"
 
     rows = "".join(
         [
@@ -175,17 +214,20 @@ def render_report_html(
 
     html = f"""
     <div style="font-size:12px; opacity:0.7; margin-bottom:10px;">
-        Caveat: {orchestrator_name} changes more than one thing vs. {baseline_name}
-        (query expansion, model, and conditional wiki fallback all at once) - this
-        compares the two systems as they are, not a controlled ablation of any one change.
+        Caveat: these backends differ in more than one way at a time (chunking,
+        query handling, model, and conditional wiki fallback) - this compares the
+        systems as they are, not a controlled ablation of any single change.
     </div>
     <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
-        <tr style="opacity:0.6; text-align:left;"><th>Metric</th><th>{baseline_name}</th><th>{orchestrator_name}</th></tr>
+        <tr style="opacity:0.6; text-align:left;"><th>Metric</th>{header}</tr>
         {rows}
     </table>
     """
 
-    if path_split:
+    for name, records in named_records:
+        path_split = summarize_by_path(records)
+        if not path_split:
+            continue
         path_rows = "".join(
             f"<tr><td>{path}</td><td>{s['count']} ({s['percentage']:.0f}%)</td>"
             f"<td>{_fmt(s['accuracy'], '/5')}</td><td>{_fmt(s['latency_seconds'], 's')}</td>"
@@ -193,30 +235,30 @@ def render_report_html(
             for path, s in sorted(path_split.items())
         )
         html += f"""
-        <h4 style="margin:0 0 6px;">{orchestrator_name} - accuracy by path taken</h4>
+        <h4 style="margin:0 0 6px;">{name} - accuracy by path taken</h4>
         <div style="font-size:12px; opacity:0.7; margin-bottom:6px;">
             If "rag_only" accuracy is much lower than "rag_then_wiki", the
             sufficiency gate is confidently answering questions it shouldn't.
         </div>
-        <table style="width:100%; border-collapse:collapse;">
+        <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
             <tr style="opacity:0.6; text-align:left;"><th>Path</th><th>Count</th><th>Accuracy</th><th>Latency</th><th>Cost</th></tr>
             {path_rows}
         </table>
         """
 
-    if category_split:
-        baseline_by_category, orchestrator_by_category = category_split
-        categories = sorted(set(baseline_by_category) | set(orchestrator_by_category))
+    by_category = [summarize_by_category(records) for _, records in named_records]
+    categories = sorted(set().union(*(set(c) for c in by_category)) if by_category else set())
+    if categories:
         category_rows = "".join(
             f"<tr><td>{category}</td>"
-            f"<td>{_fmt(baseline_by_category.get(category, {}).get('accuracy'), '/5')}</td>"
-            f"<td>{_fmt(orchestrator_by_category.get(category, {}).get('accuracy'), '/5')}</td></tr>"
+            + "".join(f"<td>{_fmt(c.get(category, {}).get('accuracy'), '/5')}</td>" for c in by_category)
+            + "</tr>"
             for category in categories
         )
         html += f"""
         <h4 style="margin:16px 0 6px;">Accuracy by category</h4>
         <table style="width:100%; border-collapse:collapse;">
-            <tr style="opacity:0.6; text-align:left;"><th>Category</th><th>{baseline_name}</th><th>{orchestrator_name}</th></tr>
+            <tr style="opacity:0.6; text-align:left;"><th>Category</th>{header}</tr>
             {category_rows}
         </table>
         """

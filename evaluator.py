@@ -10,9 +10,7 @@ from evaluation.compare_report import (
     category_comparison_dataframe,
     load_log,
     render_report_html,
-    summarize,
-    summarize_by_category,
-    summarize_by_path,
+    unique_labels,
 )
 from evaluation.eval import evaluate_all_retrieval, evaluate_all_answers
 from evaluation.logger import LOG_DIR, new_log_path
@@ -339,31 +337,16 @@ def _list_log_files() -> list[tuple[str, str]]:
     return [(f.name, str(f)) for f in files]
 
 
-def generate_comparison_report(baseline_path: str, orchestrator_path: str):
-    if not baseline_path or not orchestrator_path:
+def generate_comparison_report(log_paths: list[str] | None):
+    if not log_paths or len(log_paths) < 2:
         empty_df = pd.DataFrame(columns=["Category", "Backend", "Accuracy"])
         return (
-            "<p style='opacity:0.6;'>Pick a baseline log and an orchestrator log, then click Generate.</p>",
+            "<p style='opacity:0.6;'>Pick at least two logs, then click Generate.</p>",
             category_comparison_chart(empty_df),
         )
 
-    baseline_name = Path(baseline_path).stem
-    orchestrator_name = Path(orchestrator_path).stem
-    baseline_records = load_log(baseline_path)
-    orchestrator_records = load_log(orchestrator_path)
-
-    html = render_report_html(
-        baseline_name,
-        summarize(baseline_records),
-        orchestrator_name,
-        summarize(orchestrator_records),
-        path_split=summarize_by_path(orchestrator_records) or None,
-        category_split=(summarize_by_category(baseline_records), summarize_by_category(orchestrator_records)),
-    )
-    category_df = category_comparison_dataframe(baseline_name, baseline_records, orchestrator_name, orchestrator_records)
-    chart = category_comparison_chart(category_df)
-
-    return html, chart
+    named_records = list(zip(unique_labels(log_paths), (load_log(p) for p in log_paths)))
+    return render_report_html(named_records), category_comparison_chart(category_comparison_dataframe(named_records))
 
 
 def main():
@@ -428,29 +411,26 @@ def main():
         # COMPARISON REPORT SECTION
         gr.Markdown("## 📈 Comparison Report")
         gr.Markdown(
-            "Pick two logs from `evaluation/logs/` (e.g. a Vector RAG run and an "
-            "Orchestrator run over the same categories) to compare accuracy, "
-            "latency, and cost side by side."
+            "Pick two or more logs from `evaluation/logs/` (e.g. Vector RAG, Pro RAG "
+            "and Orchestrator runs over the same categories) to compare accuracy, "
+            "latency, and cost side by side. Reads the logs only - no API calls."
         )
 
         with gr.Row():
-            baseline_log_selector = gr.Dropdown(choices=_list_log_files(), label="Baseline log")
-            orchestrator_log_selector = gr.Dropdown(choices=_list_log_files(), label="Orchestrator log")
+            log_selector = gr.Dropdown(
+                choices=_list_log_files(), label="Logs to compare (pick 2 or more)", multiselect=True
+            )
             refresh_logs_button = gr.Button("🔄 Refresh log list", size="sm")
 
         generate_report_button = gr.Button("Generate Report", variant="primary", size="lg")
 
-        with gr.Row():
-            with gr.Column(scale=1):
-                report_output = gr.HTML(
-                    "<p style='opacity:0.6;'>Pick a baseline log and an orchestrator log, then click Generate.</p>"
-                )
-
-            with gr.Column(scale=1):
-                # gr.BarPlot's color= only stacks bars - it has no grouped/clustered
-                # mode - so this is a hand-built Altair chart (gr.Plot) instead,
-                # using xOffset for genuine side-by-side bars per category.
-                comparison_chart = gr.Plot(label="Answer Accuracy by Category - Baseline vs Orchestrator")
+        # Chart on its own full-width row, not beside the tables: the grouped bars
+        # need room to breathe once there's a third backend.
+        report_output = gr.HTML("<p style='opacity:0.6;'>Pick at least two logs, then click Generate.</p>")
+        # gr.BarPlot's color= only stacks bars - it has no grouped/clustered mode -
+        # so this is a hand-built Altair chart (gr.Plot) instead, using xOffset for
+        # genuine side-by-side bars per category.
+        comparison_chart = gr.Plot(label="Answer Accuracy by Category")
 
         # Wire up the evaluations
         retrieval_button.click(
@@ -466,13 +446,13 @@ def main():
         )
 
         refresh_logs_button.click(
-            fn=lambda: (gr.Dropdown(choices=_list_log_files()), gr.Dropdown(choices=_list_log_files())),
-            outputs=[baseline_log_selector, orchestrator_log_selector],
+            fn=lambda: gr.Dropdown(choices=_list_log_files()),
+            outputs=log_selector,
         )
 
         generate_report_button.click(
             fn=generate_comparison_report,
-            inputs=[baseline_log_selector, orchestrator_log_selector],
+            inputs=log_selector,
             outputs=[report_output, comparison_chart],
         )
 
