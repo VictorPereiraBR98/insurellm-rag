@@ -21,3 +21,5 @@ when to add an entry.
   patterns across customers): check [[Customer Base Overview]].
 - **"What's the shape of the org" questions** (team composition, roles across
   the company): check [[Org Overview]].
+- **Employee roster, job title, reporting line, birth date, or hire date questions**: check [[Employee Directory]] first for the all-employee table, then follow the linked HR page for individual details.
+- **Customer sector, industry, or product-by-customer questions**: check [[Customers by Sector and Product]] first for the complete 32-customer table.

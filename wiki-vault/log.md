@@ -23,3 +23,7 @@
 
 ## [2026-08-04] update | Reverted 64 employee/customer index summaries to the original narrative ones - fact-dense summaries measurably hurt relationship/spanning scores despite helping holistic; routing_notes.md kept
 
+
+## [2026-12-14] update | Added Employee Directory synthesis page and routing note (1 page)
+
+## [2026-12-14] update | Added Customers by Sector and Product synthesis table (32 customers) and routing note (1 page)
