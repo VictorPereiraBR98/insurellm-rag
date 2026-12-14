@@ -27,3 +27,7 @@
 ## [2026-12-14] update | Added Employee Directory synthesis page and routing note (1 page)
 
 ## [2026-12-14] update | Added Customers by Sector and Product synthesis table (32 customers) and routing note (1 page)
+
+## [2026-12-14] update | Expanded routing notes for all synthesis pages and progressive disclosure; refreshed index (1 guide)
+
+## [2026-12-14] update | Removed agent behavior instructions from routing notes and index; retained synthesis-page content summaries (1 guide)

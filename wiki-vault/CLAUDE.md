@@ -22,8 +22,8 @@ you maintain it.
 ```
 index.md              catalog of every page, grouped by category (includes routing_notes.md)
 log.md                 append-only history of ingests/queries/lints
-routing_notes.md        category-level hints for which synthesis page answers which
-                        kind of question - see "Routing notes" below
+routing_notes.md        progressive-disclosure guide for choosing synthesis and
+                        entity pages - see "Routing notes" below
 company/               Insurellm-the-company pages (about, culture, careers, overview)
 employees/             one page per employee (HR record)
 products/               one page per product (8 products: Bizllm, Carllm, Claimllm,
@@ -61,26 +61,23 @@ source: "relative/path/to/raw/source.md"   # omit for synthesis pages
 
 ## Routing notes
 
-`routing_notes.md` is a short, hand-maintained list of "for this *kind* of
-question, open this page first" rules, always inlined into `index.md` by
-`write_index()` (so it's read on every question by every backend, no extra
-retrieval step) - see it for the current rules.
+`routing_notes.md` is a hand-maintained, factual summary of what each synthesis
+page contains. It is inlined into `index.md` by `write_index()`. Retrieval limits
+and agent behavior belong in the question-answering agent prompt, not in this
+content guide or the index.
 
 Measured evidence for why this file exists: the agent answered aggregate
 questions (revenue totals, salary/award lookups) correctly whenever it
 happened to open the right synthesis page, and poorly otherwise - the content
-was fine, the model just didn't reliably think to check there. A one-line
-per-entity index summary can't fix that for a "shape of X across everything"
-question; an explicit routing rule can.
+was fine, but the page summaries did not make each synthesis page's scope
+obvious. A concise description of the synthesis pages makes their coverage
+visible in the index.
 
-- Every rule must describe a *category* of question ("revenue/pricing
-  questions", "salary or award questions"), never a specific one ("who won
-  the IIOTY award"). A rule that only helps one known question is memorizing
-  a test, not routing - it belongs in the page itself, not here.
-- Add or update a rule whenever a new synthesis page is added (see the
-  Ingest workflow below) or an existing one's scope changes.
-- Keep rules generic enough to survive the wiki changing shape - if a rule
-  needs updating every time an unrelated page is added, it's too specific.
+- Keep descriptions factual and concise; do not put retrieval limits or agent
+  behavior instructions in `routing_notes.md`.
+- Whenever any wiki page is added, edited, or removed, review `routing_notes.md`
+  and update its descriptions if synthesis-page coverage, scope, or links change.
+  If the file changes, regenerate `index.md` so the inlined copy stays in sync.
 
 ## Workflows
 
@@ -90,10 +87,9 @@ question; an explicit routing rule can.
 3. Update any page that references it (e.g. a new customer contract → add
    them to the relevant product's customer list; a new employee → note them
    on any team/org synthesis page).
-4. Update `index.md`. If the new/updated page is a **synthesis page**, also
-   add or update its entry in `routing_notes.md` - this is the step most
-   likely to be forgotten, and a synthesis page nobody routes to is nearly
-   as useless as one that doesn't exist.
+4. Review `routing_notes.md` for every wiki change. Add or update a route when
+   synthesis coverage or scope changes, and refresh `index.md` whenever the
+   routing guide changes.
 5. Append an entry to `log.md`: `## [YYYY-MM-DD] ingest | <what>`.
 
 Do this one source at a time when working interactively with the user —
