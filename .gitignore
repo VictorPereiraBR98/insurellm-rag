@@ -16,3 +16,6 @@ evaluation/logs/
 .gradio/
 wiki_implementation/graph_data.json
 wiki_implementation/graph_view.html
+
+# Private portfolio documents
+/portfolio-private/
