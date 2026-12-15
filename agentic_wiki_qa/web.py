@@ -36,7 +36,10 @@ def _answer_turn(history: list[dict]) -> tuple[list[dict], str]:
         "trace_file": result.metadata["trace_file"],
         "pages_read": result.metadata["pages_read"],
         "expanded": result.metadata["expanded"],
-        "fallback_used": result.metadata["fallback_used"],
+        "discovery_triggered": result.metadata["discovery_triggered"],
+        "recovery_used": result.metadata["recovery_used"],
+        "recovery_pages": result.metadata["recovery_pages"],
+        "recovery_searches": result.metadata["recovery_searches"],
         "completeness_checks": result.metadata["checker_decisions"],
         "usage": result.metadata["usage"],
     }

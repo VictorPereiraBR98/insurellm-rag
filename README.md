@@ -4,8 +4,13 @@ The current experimental path answers questions by progressively reading the
 `wiki-vault/` with an OpenAI Agents SDK agent. It starts with one synthesis
 page for focused questions, allows a targeted second round (up to four
 synthesis pages total), and may open up to three additional entity pages. Every
-draft passes through a completeness checker; a broader wiki agent is used only
-when the checker finds a gap.
+draft passes through a completeness checker. If an answer says a requested fact
+is unavailable, the checker first runs bounded keyword search over `wiki-vault/`.
+If that finds no useful match, it can inspect up to five likely pages from the
+wiki catalog and ask the answer agent for one evidence-backed repair pass.
+Keyword discovery uses ripgrep when installed and a small Python text-search
+fallback otherwise; either way, matching lines only locate pages for the agent
+to read in full.
 
 The earlier RAG and wiki implementations remain as legacy experiments. The
 progressive-disclosure agent does not depend on them.
@@ -26,8 +31,8 @@ For an interactive local browser playground, run:
 uv run python -m agentic_wiki_qa.web
 ```
 
-It opens a localhost chat UI and shows pages read, expansion/fallback decisions,
-completeness checks, and token/request usage for each question.
+It opens a localhost chat UI and shows pages read, checker discovery searches,
+recovery decisions, completeness checks, and token/request usage for each question.
 
 Set `AGENTIC_WIKI_MODEL` in `.env` to change the model; it defaults to
 `gpt-4.1-nano`. Reasoning effort defaults to `low` and can be set with
@@ -48,8 +53,8 @@ uv run python -m evaluation.agentic_eval --dataset path/to/questions.jsonl
 ```
 
 Evaluation logs are written to `evaluation/logs/` and include answer scores,
-latency, page usage, keyword coverage in opened pages, fallback decisions, and
-SDK token/request usage when reported.
+latency, page usage, keyword coverage in opened pages, checker discovery searches
+and recovery decisions, and SDK token/request usage when reported.
 
 Full Agents SDK traces are also archived as one JSON file per question under
 `evaluation/traces/`, named by trace ID. These files include model inputs and

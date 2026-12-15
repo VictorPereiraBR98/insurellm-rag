@@ -77,7 +77,7 @@ def evaluate(dataset: str = "short", limit: int | None = None) -> Path:
     dataset_label = dataset if dataset in {"short", "full"} else Path(dataset).stem
     log_path = LOG_DIR / f"{stamp}_progressive_wiki_{dataset_label}.jsonl"
     aggregate = defaultdict(list)
-    fallback_count = 0
+    recovery_count = 0
     total_latency = 0.0
 
     for index, test in enumerate(tests, start=1):
@@ -86,7 +86,7 @@ def evaluate(dataset: str = "short", limit: int | None = None) -> Path:
         latency = time.perf_counter() - started
         score, judge_usage = _score(test, result.answer)
         total_latency += latency
-        fallback_count += bool(result.metadata["fallback_used"])
+        recovery_count += bool(result.metadata["recovery_used"])
         for metric in ("accuracy", "completeness", "relevance"):
             aggregate[metric].append(getattr(score, metric))
             aggregate[f"{test.category}:{metric}"].append(getattr(score, metric))
@@ -117,7 +117,7 @@ def evaluate(dataset: str = "short", limit: int | None = None) -> Path:
         print(
             f"[{index}/{len(tests)}] {test.category}: accuracy={score.accuracy:.1f} "
             f"completeness={score.completeness:.1f} relevance={score.relevance:.1f} "
-            f"latency={latency:.2f}s pages={len(read_paths)} fallback={result.metadata['fallback_used']}"
+            f"latency={latency:.2f}s pages={len(read_paths)} recovery={result.metadata['recovery_used']}"
         )
 
     print("\nSummary")
@@ -125,7 +125,7 @@ def evaluate(dataset: str = "short", limit: int | None = None) -> Path:
         values = aggregate[metric]
         print(f"{metric}: {sum(values) / len(values):.2f}/5")
     print(f"Average latency: {total_latency / len(tests):.2f}s")
-    print(f"Full Wiki Agent fallback rate: {fallback_count / len(tests):.1%}")
+    print(f"Checker discovery recovery rate: {recovery_count / len(tests):.1%}")
     print(f"Detailed log: {log_path}")
     return log_path
 
