@@ -319,7 +319,14 @@ def _claims_unavailable(answer: str) -> bool:
         "cannot confirm",
         "cannot determine",
         "unable to establish",
+        "unable to verify",
         "cannot establish",
+        "does not establish",
+        "doesn't establish",
+        "does not confirm",
+        "doesn't confirm",
+        "couldn't fully verify",
+        "could not fully verify",
         "not established",
         "unavailable",
     )
@@ -467,6 +474,22 @@ def answer_question(question: str) -> AgentAnswer:
         if not isinstance(verdict, CompletenessVerdict):
             verdict = CompletenessVerdict.model_validate(verdict)
         checker_decisions.append(verdict.model_dump())
+
+        # A no-tool review can still recognize an unavailable answer and request discovery.
+        # Honor that structured signal by rerunning the checker with its wiki tools enabled.
+        if verdict.recovery_needed and not discovery_triggered:
+            discovery_triggered = True
+            discovery_input = (
+                f"{verdict_input}\n\n"
+                f"The initial checker identified unresolved facts: {verdict.missing_facts}. "
+                f"Reason: {verdict.reason}\nUse the discovery tools to search and inspect likely pages."
+            )
+            discovery_result = Runner.run_sync(discovery_checker, discovery_input, max_turns=10)
+            add_usage(discovery_result)
+            verdict = discovery_result.final_output
+            if not isinstance(verdict, CompletenessVerdict):
+                verdict = CompletenessVerdict.model_validate(verdict)
+            checker_decisions.append(verdict.model_dump())
 
         selected_recovery_pages = [
             Path(path.replace("\\", "/")).as_posix().removeprefix("wiki-vault/")

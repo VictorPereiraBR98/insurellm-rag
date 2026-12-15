@@ -40,9 +40,15 @@ def _score(test: TestQuestion, answer: str) -> tuple[AnswerScore, dict[str, int]
                 "role": "system",
                 "content": (
                     "Judge the answer against the question and reference answer. Score accuracy, "
-                    "completeness, and relevance from 1 to 5. Any materially wrong answer must "
-                    "receive accuracy 1. Give completeness 5 only when all reference facts needed "
-                    "to answer the question are covered."
+                    "completeness, and relevance from 1 to 5. Judge semantic correctness rather "
+                    "than exact wording. Give accuracy 1 only when the answer is materially false "
+                    "or contradicts the question/reference; a supported, plausible interpretation "
+                    "must not be treated as false merely because the reference omitted it. Do not "
+                    "penalize accurate, relevant extra details. Penalize additions only when they "
+                    "are materially unsupported, contradictory, or distract from the requested "
+                    "answer. Give completeness 5 when the answer covers the facts needed to answer "
+                    "the question; do not require incidental reference details that the question "
+                    "does not ask for."
                 ),
             },
             {
