@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.uv-cache/
 venv/
 *.egg-info/
 .ipynb_checkpoints/
@@ -12,6 +13,7 @@ preprocessed_db/
 
 # per-run evaluation logs — regenerated every "Run Evaluation" click
 evaluation/logs/
+evaluation/traces/
 
 .gradio/
 wiki_implementation/graph_data.json

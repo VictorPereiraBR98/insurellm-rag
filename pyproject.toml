@@ -1,22 +1,15 @@
 [project]
 name = "insurellm-rag"
 version = "0.1.0"
-description = "RAG + wiki-agent chatbot over the Insurellm knowledge base"
+description = "Progressive-disclosure wiki QA agent over the Insurellm knowledge base"
 requires-python = ">=3.11"
 dependencies = [
-    "altair",
-    "chromadb",
     "gradio",
-    "langchain-chroma",
-    "langchain-community",
-    "langchain-core",
-    "langchain-openai",
-    "langchain-text-splitters",
     "litellm",
-    "openai",
-    "pandas",
+    "openai-agents",
     "pydantic",
     "python-dotenv",
-    "tenacity",
-    "tqdm",
 ]
+
+[tool.uv]
+cache-dir = ".uv-cache"

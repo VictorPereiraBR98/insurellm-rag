@@ -1,4 +1,67 @@
-# Insurellm RAG
+# Insurellm Wiki QA
+
+The current experimental path answers questions by progressively reading the
+`wiki-vault/` with an OpenAI Agents SDK agent. It starts with one synthesis
+page for focused questions, allows a targeted second round (up to four
+synthesis pages total), and may open up to three additional entity pages. Every
+draft passes through a completeness checker; a broader wiki agent is used only
+when the checker finds a gap.
+
+The earlier RAG and wiki implementations remain as legacy experiments. The
+progressive-disclosure agent does not depend on them.
+
+## Run the progressive-disclosure agent
+
+```bash
+uv sync
+uv run python -m agentic_wiki_qa "Who is Insurellm's CTO?"
+```
+
+Create `.env` from `.env.example` and add your `OPENAI_API_KEY` before the
+first question. `.python-version` selects the uv-managed Python 3.14 runtime.
+
+For an interactive local browser playground, run:
+
+```bash
+uv run python -m agentic_wiki_qa.web
+```
+
+It opens a localhost chat UI and shows pages read, expansion/fallback decisions,
+completeness checks, and token/request usage for each question.
+
+Set `AGENTIC_WIKI_MODEL` in `.env` to change the model; it defaults to
+`gpt-4.1-nano`. Reasoning effort defaults to `low` and can be set with
+`AGENTIC_WIKI_REASONING_EFFORT`. Inspect end-to-end runs in the OpenAI Platform under
+**Logs → Agents**. Chat Playground can be used to experiment with copied
+prompt instructions from `agentic_wiki_qa/prompts.py`; actual runs with local
+wiki file tools start through the SDK app.
+
+## Evaluate the agent
+
+Regular evaluations use `evaluation/short_tests.jsonl` by default. Run the
+larger set explicitly when needed:
+
+```bash
+uv run python -m evaluation.agentic_eval
+uv run python -m evaluation.agentic_eval --dataset full
+uv run python -m evaluation.agentic_eval --dataset path/to/questions.jsonl
+```
+
+Evaluation logs are written to `evaluation/logs/` and include answer scores,
+latency, page usage, keyword coverage in opened pages, fallback decisions, and
+SDK token/request usage when reported.
+
+Full Agents SDK traces are also archived as one JSON file per question under
+`evaluation/traces/`, named by trace ID. These files include model inputs and
+outputs plus tool arguments and results; inspect them before sharing because
+they contain the full run context. The playground shows the trace ID and JSON
+file path after each question. The directory is ignored by Git.
+
+## Legacy RAG benchmark
+
+The following benchmark describes the older RAG experiments and is retained
+as historical context only. It is not part of the progressive-disclosure
+workflow.
 
 Does fancier RAG actually help? Three retrieval architectures over the same
 knowledge base, scored by the same LLM-as-judge on the same 150 questions —
